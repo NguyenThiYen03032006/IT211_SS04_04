@@ -1,0 +1,9 @@
+Đoạn mã lỗi của Junior Dev:
+java
+@PostMapping("/products/{productId}")
+public Product updateProduct(@PathVariable String productId, @RequestBody Product p) { ... }
+Use code with caution.
+Khai báo trên có 3 lỗi nghiêm trọng sau:
+Sai phương thức HTTP (HTTP Method): Sử dụng @PostMapping cho hành động cập nhật (Update). Theo chuẩn RESTful API và quy tắc nghiệp vụ đề bài, hành động cập nhật toàn bộ thông tin phải dùng @PutMapping.
+Sai cấu trúc đường dẫn (URL Path): Thiếu tiền tố /api/v1 như yêu cầu trong quy tắc nghiệp vụ (/api/v1/products/{productId}).
+Kiểu trả về không tối ưu: Trả về trực tiếp kiểu Product. Điều này gây khó khăn khi cần tùy biến HTTP Status Code (ví dụ: 200 OK, 404 Not Found) hoặc trả về thông báo lỗi dạng JSON khi không tìm thấy sản phẩm. Nên sử dụng ResponseEntity<?>.
